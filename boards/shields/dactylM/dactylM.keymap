@@ -29,6 +29,15 @@
                 flavor = "tap-preferred";
                 bindings = <&kp>, <&kp>;
             };
+
+            // Wispr Flow dictation: hold = push-to-talk, tap = hands-free on/off.
+            flow: flow_dictate {
+                compatible = "zmk,behavior-hold-tap";
+                #binding-cells = <2>;
+                tapping-term-ms = <200>;
+                flavor = "hold-preferred";
+                bindings = <&kp>, <&kp>;
+            };
         };
 
 
@@ -51,7 +60,7 @@
 &kp TAB    &kp Q  &kp D    &kp R    &kp W     &kp B                       &kp J  &kp F     &kp U     &kp P    &kp SEMI &kp MINUS
 &kp ESC    &kp A  &kp S    &kp H    &kp T     &kp G                       &kp Y  &kp N     &kp E     &kp O    &kp I    &kp SQT
 &kp LSHFT  &kp Z  &kp X    &kp M    &kp C     &kp V                       &kp K  &kp L     &kp COMMA &kp DOT  &kp FSLH &kp BSLH
-                 &kp LCTL &kp LALT                                                        &kp RALT  &kp K_CMENU
+                 &kp LCTL &kp LALT                                                        &kp RALT  &flow LC(LALT) LC(LA(SPACE))
                                     &kp LGUI  &kp SPACE                  &kp ENTER  &kp BSPC
                                     &kp LEFT &kp DOWN                    &kp UP     &kp RIGHT
                                     &kp LEFT_BRACKET      &mo 1          &kp RSHFT  &kp RIGHT_BRACKET
